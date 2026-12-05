@@ -3,17 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+  <title>DQuiz</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-
   <header class="navbar">
-    <a class="logo" href="#">DQuiz</a>
+    <a class="logo" href="index.html">DQuiz</a>
     <nav>
-      <a href="#">About</a>
-      <a href="#">Contact us</a>
+      <a href="about.html" style="font-size: 20px; font-weight: bold;">About</a>
+      <!-- <a href="#">Contact us</a> -->
     </nav>
   </header>
 
@@ -26,8 +25,14 @@
     </section>
 
     <section id="quiz-screen" hidden>
-      <p id="timer"></p>
+      <div id="timer-ring">
+  <div id="timer-circle">
+    <span id="timer"></span>
+  </div>
+</div>
+
       <h1 style="text-align: center; color: #0b57d0;">Cyber &amp; Web Quiz</h1>
+      <div class="bar"><div id="bar-fill"></div></div>
       <form id="options-form">
         <p id="progress-text"></p>
         <p id="question"></p>
@@ -47,10 +52,7 @@
       <button type="button" id="restart-btn">Try again</button>
     </section>
 
-  <script src="script.js"></script>
-</body>
-</html>
-
+  </main>
 
   <script src="script.js"></script>
 </body>
