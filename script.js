@@ -1,4 +1,3 @@
-
 // questions
 const questions = [
   { q: "Which of these is the strongest password?", options: ["password123", "Drex2005", "T7#qL!9vR@2m", "qwerty"], answer: 2 },
@@ -23,6 +22,14 @@ const questions = [
   { q: "What does DNS do?", options: ["Translates domain names into IP addresses", "Blocks all viruses", "Makes images load faster", "Stores your emails"], answer: 0 }
 ];
 
+// shuffle the questions
+for (let i = questions.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  const temp = questions[i];
+  questions[i] = questions[j];
+  questions[j] = temp;
+}
+
 let current = 0;
 let score = 0;
 let userAnswers = [];
@@ -32,6 +39,7 @@ const startBtn = document.getElementById("start-btn");
 const quizScreen = document.getElementById("quiz-screen");
 const resultScreen = document.getElementById("result-screen");
 const progressText = document.getElementById("progress-text");
+const barFill = document.getElementById("bar-fill");
 const question = document.getElementById("question");
 const options = document.getElementById("options");
 const form = document.getElementById("options-form");
@@ -40,21 +48,29 @@ const message = document.getElementById("message");
 const review = document.getElementById("review");
 const restartBtn = document.getElementById("restart-btn");
 const timerEl = document.getElementById("timer");
+const ring = document.getElementById("timer-ring");
 
 // timer: seconds allowed for each question
 const timeLimit = 10;
 let timeLeft = timeLimit;
 let timer;
 
+// show the number and the ring
+function showTime() {
+  timerEl.textContent = timeLeft;
+  const percent = (timeLeft / timeLimit) * 100;
+  ring.style.background = "conic-gradient(#0b57d0 " + percent + "%, #e9eefa 0)";
+}
+
 // timer
 function startTimer() {
   clearInterval(timer);
   timeLeft = timeLimit;
-  timerEl.textContent = "Time left: " + timeLeft + "s";
+  showTime();
 
   timer = setInterval(function () {
     timeLeft = timeLeft - 1;
-    timerEl.textContent = "Time left: " + timeLeft + "s";
+    showTime();
 
     if (timeLeft <= 0) {
       clearInterval(timer);
@@ -75,6 +91,7 @@ startBtn.addEventListener("click", function () {
 function showQuestion() {
   const item = questions[current];
   progressText.textContent = "Question " + (current + 1) + "/" + questions.length;
+  barFill.style.width = (current / questions.length) * 100 + "%";
   question.textContent = item.q;
 
   options.innerHTML = "";
